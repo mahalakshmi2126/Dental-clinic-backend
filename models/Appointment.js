@@ -11,7 +11,7 @@ const appointmentSchema = new mongoose.Schema(
         message: { type: String },
         status: {
             type: String,
-            enum: ["Pending", "Confirmed", "Rejected"],
+            enum: ["Pending", "Confirmed", "Rejected", "Completed"],
             default: "Pending",
         },
     },
