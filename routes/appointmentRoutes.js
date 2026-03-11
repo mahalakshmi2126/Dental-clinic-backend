@@ -7,10 +7,12 @@ const {
     getAppointments,
     updateAppointmentStatus,
     deleteAppointment,
+    getBookedSlots,
 } = require("../controllers/appointmentController");
 
-// Public route to book appointment
+// Public routes
 router.post("/book", createAppointment);
+router.get("/booked-slots", getBookedSlots);
 
 // Protected routes for admin
 router.get("/all", adminAuth, getAppointments);

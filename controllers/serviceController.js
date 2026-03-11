@@ -9,7 +9,7 @@ exports.createService = async (req, res) => {
     console.log("Create Service Request Body:", req.body);
     console.log("Create Service File:", req.file);
 
-    const { title, description, icon, benefits } = req.body;
+    const { title, description, benefits } = req.body;
 
     if (!title) {
       return res.status(400).json({ message: "Title is required" });
@@ -36,7 +36,6 @@ exports.createService = async (req, res) => {
     const service = await Service.create({
       title,
       description,
-      icon,
       image: imageData,
       benefits: parsedBenefits,
     });
@@ -97,7 +96,7 @@ exports.updateService = async (req, res) => {
     console.log("Update Service File:", req.file);
 
     const { id } = req.params;
-    const { title, description, icon, benefits } = req.body;
+    const { title, description, benefits } = req.body;
 
     const service = await Service.findById(id);
     if (!service) {
@@ -118,7 +117,6 @@ exports.updateService = async (req, res) => {
 
     service.title = title || service.title;
     service.description = description || service.description;
-    service.icon = icon || service.icon;
 
     if (benefits) {
       try {
