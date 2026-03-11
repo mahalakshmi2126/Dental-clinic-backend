@@ -5,13 +5,13 @@ const Appointment = require("../models/Appointment");
  */
 exports.createAppointment = async (req, res) => {
     try {
-        const { patientName, email, phone, service, date, time, message } = req.body;
+        const { patientName, phone, service, date, time, message } = req.body;
 
         // Normalize date and time (trim any whitespace)
         const normalizedDate = date?.trim();
         const normalizedTime = time?.trim();
 
-        if (!patientName || !email || !phone || !service || !normalizedDate || !normalizedTime) {
+        if (!patientName || !phone || !service || !normalizedDate || !normalizedTime) {
             return res.status(400).json({ success: false, message: "Missing required fields" });
         }
 
@@ -52,7 +52,6 @@ exports.createAppointment = async (req, res) => {
 
         const appointment = await Appointment.create({
             patientName,
-            email,
             phone,
             service,
             date: normalizedDate,
